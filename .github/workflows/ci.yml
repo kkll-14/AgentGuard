@@ -1,0 +1,36 @@
+name: AgentGuard
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.14'
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff format --check src benchmarks tests/unit tests/integration docker
+      - run: uv run --frozen ruff check src benchmarks tests/unit tests/integration docker
+      - name: Build pinned Linux runner
+        if: runner.os == 'Linux'
+        run: |
+          docker build --network=none -t agentguard-ci docker
+          echo "AGENTGUARD_IMAGE=$(docker image inspect --format '{{.Id}}' agentguard-ci)" >> "$GITHUB_ENV"
+          echo "AGENTGUARD_REQUIRE_DOCKER=1" >> "$GITHUB_ENV"
+      - run: uv run --frozen python -m benchmarks.run --suite routing --out runs/plan
+      - run: uv run --frozen python -m benchmarks.run --suite acceptance --out runs/acceptance
+      - run: uv build --wheel
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.os }}
+          path: |
+            runs/acceptance/report.md
+            runs/acceptance/summary.json
+            runs/plan/report.md

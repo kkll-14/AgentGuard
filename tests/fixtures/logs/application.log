@@ -1,0 +1,3 @@
+INFO processing test_sum
+ERROR tests/test_total.py:6 AssertionError: -1 != 5
+INFO synthetic fixture

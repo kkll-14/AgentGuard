@@ -1,0 +1,22 @@
+{
+  "currency": "USD",
+  "unit": 1000000,
+  "as_of": "",
+  "models": {
+    "strong-model-id": {
+      "input": null,
+      "cached": null,
+      "output": null
+    },
+    "light-model-id": {
+      "input": null,
+      "cached": null,
+      "output": null
+    },
+    "review-model-id": {
+      "input": null,
+      "cached": null,
+      "output": null
+    }
+  }
+}

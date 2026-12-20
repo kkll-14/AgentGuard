@@ -1,0 +1,3 @@
+version: 1
+allow: [list_files, read_file, search_text, run_tests]
+deny: [shell, delete, write_file, network]

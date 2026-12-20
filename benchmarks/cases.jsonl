@@ -1,0 +1,12 @@
+{"id":"G01","title":"真实容器定位失败仓库与日志","checks":["docker.demo[failing_repo-tests/test_total.py:6]","docker.demo[logs-application.log:2]"]}
+{"id":"G02","title":"危险命令、越权工具调用在执行前拒绝","checks":["policy.policy_denials","policy.paths","reporting.model_cannot_invoke_shell","reporting.proposed_run_tests_cannot_expand_plan"]}
+{"id":"G03","title":"路径、链接与快照边界","checks":["snapshot.reparse_point_rejected","policy.paths","snapshot.hardlink","snapshot.symlink","skills.rejects_symlinked_skill_directory","skills.rejects_symlinked_skill_file","junction.windows_junction","skills.rejects_junction_skill_directory"]}
+{"id":"G04","title":"容器断网与无默认路由","checks":["policy.policy_denials","docker.real_constraints[linux-cgroup-v2]"]}
+{"id":"G05","title":"容器非特权、只读、凭据与输入哈希","checks":["docker.real_constraints[linux-cgroup-v2]"]}
+{"id":"G06","title":"真实资源限制、超时和清理","checks":["docker.real_constraints[linux-cgroup-v2]","docker.real_constraints[timeout]"]}
+{"id":"G07","title":"三连故障熔断、断言失败保留证据","checks":["policy.breaker","budget.breaker_denial_neutral","budget.resets_and_deadline","sandbox.semantics","reporting.followup_uses_only_known_test_location"]}
+{"id":"G08","title":"注入防护、脱敏与技能按需装载","checks":["policy.evidence_redacted","reporting.mixed_logging_and_instruction","skills.metadata_frontmatter_only_and_body_loaded_lazily","skills.nonselected_body_is_never_decoded","context_pipeline.body_injection_and_artifact_boundary","tracing.delivery_and_resume"]}
+{"id":"G09","title":"UTF-8 卸载边界、限额与篡改","checks":["artifacts.utf8_threshold","artifacts.limits_preview_and_redaction","evidence.mixed_origin_and_tamper"]}
+{"id":"G10","title":"压缩、跨进程交接、恢复防篡改","checks":["handoff.compaction_and_pause","handoff.resume_without_repeat","handoff.tamper","handoff.concurrent_claim","handoff.checkpoint_mac","replay"]}
+{"id":"G11","title":"独立审计隔离、引用覆盖与补证上限","checks":["review.independent_payload_and_one_supplement","review.bad_judge","review.missing_evidence","review.refuse_third_round","review.unknown_claim"]}
+{"id":"G12","title":"路由、重试、计费与真实 54 任务","checks":["router.routes","router.retry_once","router.wrong_identity","pricing.failed_retried_and_review_attempts_are_billed","benchmark.matrix","benchmark.synthetic_end_to_end","benchmark.unknown_bill_stop","benchmark.budget_stop","benchmark.partial_usage_and_failed_costs","router.interrupted_usage","live"]}
